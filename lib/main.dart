@@ -5,6 +5,8 @@ void main() {
 }
 
 class MeasuresConverterApp extends StatelessWidget {
+  const MeasuresConverterApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -19,15 +21,17 @@ class MeasuresConverterApp extends StatelessWidget {
 }
 
 class MeasuresConverterScreen extends StatefulWidget {
+  const MeasuresConverterScreen({super.key});
+
   @override
   _MeasuresConverterScreenState createState() => _MeasuresConverterScreenState();
 }
 
 class _MeasuresConverterScreenState extends State<MeasuresConverterScreen> {
-  final TextEditingController _valueController = TextEditingController(text: '100');
+  final TextEditingController _valueController = TextEditingController(text: '1');
   String _fromUnit = 'meters';
   String _toUnit = 'feet';
-  String _result = '100.0 meters are 328.084 feet';
+  String _result = '1.0 meters are 3.281 feet'; // Initial result for 1 meter to feet
 
   // Conversion factors (to meters)
   final Map<String, double> _conversionFactors = {
@@ -43,7 +47,7 @@ class _MeasuresConverterScreenState extends State<MeasuresConverterScreen> {
   @override
   void initState() {
     super.initState();
-    _valueController.addListener(_convert);
+    // No listener needed since conversion only happens on button press
   }
 
   @override
@@ -109,6 +113,11 @@ class _MeasuresConverterScreenState extends State<MeasuresConverterScreen> {
                 contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
               ),
               style: TextStyle(fontSize: 16),
+              onChanged: (value) {
+                setState(() {
+                  _result = 'Press Convert to see result';
+                });
+              },
             ),
             SizedBox(height: 20),
             
@@ -140,7 +149,7 @@ class _MeasuresConverterScreenState extends State<MeasuresConverterScreen> {
               onChanged: (String? newValue) {
                 setState(() {
                   _fromUnit = newValue!;
-                  _convert();
+                  _result = 'Press Convert to see result';
                 });
               },
             ),
@@ -174,7 +183,7 @@ class _MeasuresConverterScreenState extends State<MeasuresConverterScreen> {
               onChanged: (String? newValue) {
                 setState(() {
                   _toUnit = newValue!;
-                  _convert();
+                  _result = 'Press Convert to see result';
                 });
               },
             ),
